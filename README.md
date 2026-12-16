@@ -1,61 +1,70 @@
 # Open Intent
 
-Open Intent is a way of developing software where **human intent is the primary
-artifact**: what we want, what we decided, and why. Code is a derivative
-output.
+Open Intent is a way to open source software written by agents: you publish the
+intent behind it. That means the goals, the decisions made to reach them, and
+the research behind those decisions. The code is a build output.
 
-## The problem
+## Open source when agents write the code
 
-Software is increasingly written by agents. The bottleneck is moving from
-writing code to understanding what the code is supposed to do and why.
+Open source works because the source is something people read, understand, and
+change. Agent-written code is closer to a binary. Nobody reads it, the people
+who shipped it often can't explain its choices, and the design and taste that
+shaped it live in prompts and in someone's head. Publishing that code shares
+very little of what went into it.
+
+In an Open Intent project, the intent is the source. It is plain text in Git:
+what the project is trying to do, what was decided and why, which decisions a
+human made and which an agent made, and how firmly each one is held. Anyone can
+read it, and anyone with an agent can build from it.
+
+Contributing changes too. If you think a decision is wrong, you change the
+decision, and review is about whether the decision is right. Agents do the
+implementation.
+
+It also changes what a rewrite costs. New models often do better starting from
+scratch, which is why [you should never rewrite from
+scratch](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/)
+is harder advice to follow than it used to be. The danger is the same as it
+always was: an old codebase carries defenses nobody wrote down, and [complex
+systems are heavily and successfully defended against
+failure](https://how.complexsystems.fail/). When the reasons are recorded as
+intent, a rewrite starts from them.
+
+## Why existing places don't work
 
 - Code no longer communicates intent. Nobody reads an implementation to find
-  out why a feature exists or why it was built a certain way. With agent-written
-  code, the people maintaining it often cannot explain the choices in it.
-- Agent transcripts are the wrong place for intent. They are long and noisy,
-  and they record what happened, not what was decided.
-- Existing design documents do not compose. RFCs and ADRs are single documents
-  with no standard way to relate a goal, a decision, the research behind it, and
-  the decisions that depend on it.
-- Reviewing code no longer verifies intent. A review can check that an
-  implementation is correct and miss that it solves the wrong problem.
-- Projects become unintentional. When nobody knows why things are the way they
-  are, features pile up and changes become risky.
+  out why a feature exists.
+- Agent transcripts are long and noisy, and they record what happened, not what
+  was decided. They also contain things that shouldn't be published.
+- RFCs and ADRs are single documents. There is no standard way to relate a goal,
+  a decision, the research behind it, and the decisions that depend on it.
+- Reviewing code can confirm an implementation is correct and miss that it
+  solves the wrong problem.
 
-## What Open Intent is
+## How it works
 
-Open Intent is a project's second brain. It records problems, goals, the
-decisions made to reach them, the research behind those decisions, and the
-decisions that follow. The record can be reviewed and versioned like code.
+A project's intent is a set of Markdown files with YAML frontmatter, one node
+per file. A node is a goal, a decision, a question, or a research note.
 
-Anyone reading a project should be able to see what it is trying to do, why a
-decision was made, where it came from, and what is safe to change.
+- Every node has an author, human or agent, and that never changes. Humans make
+  the decisions that matter; agents make the decisions below them, and those
+  are recorded too.
+- Goals and decisions have a strength: hard, firm, or tentative. That tells a
+  reader what is safe to change.
+- A decision sits under the decision it was made from and names the goals it
+  serves, so you can follow any decision up to why it exists.
+- Research notes hold what was learned. Raw prompts and sessions stay out of the
+  repository.
+- The files are readable on any Git host without installing anything, and a
+  linter checks that contributions are valid.
 
-## Goals
+Open Intent covers intent only. Code review, and tying code back to the intent
+it implements, are separate problems.
 
-- Intent and decisions are what a person reviews and approves. Implementation
-  is downstream.
-- Every decision has an author, human or agent, and links to the intent it
-  serves. When useful, it cites the research, conversation, or evidence that
-  informed it.
-- Humans set goals and constraints. Agents make design and implementation
-  decisions below them that satisfy those constraints, and those decisions are
-  recorded.
-- Intent is organized into areas of concern with explicit imports, so it can be
-  shared between projects and combined into a larger whole.
-- Goals and human decisions are durable constraints. Design decisions can be
-  replaced by another design that serves the same intent. Implementation details
-  can be replaced beneath them.
-- The method should be explicit and plain text, work with normal Git review, and
-  stay light enough to use every day. Evidence and long explanations are
-  optional.
-- Raw prompts, sessions, and sources are not the project's memory. The record is
-  distilled intent and research; raw provenance can be referenced without being
-  published or loaded into context.
-
-Open Intent should be how I work day to day, and open enough for others to
-adopt.
+Open Intent's own intent is in this repository. The goals in [goals/](goals/)
+are reviewed; the decisions in [decisions/](decisions/) are agent proposals that
+haven't been reviewed yet.
 
 ## Status
 
-Early. The design is not settled.
+Early. I literally just started working on this. Lots of unknown unknowns. Gonna dogfood on my other projects.
