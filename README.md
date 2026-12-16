@@ -58,5 +58,4 @@ adopt.
 
 ## Status
 
-The goals are being written first. The design is still open and is being tried
-in temporary prototypes.
+Early. The design is not settled.
