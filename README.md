@@ -65,6 +65,11 @@ Open Intent's own intent is in this repository. The goals in [goals/](goals/)
 are reviewed; the decisions in [decisions/](decisions/) are agent proposals that
 haven't been reviewed yet.
 
+## TODO
+
+- Compile the requirements and design into an actual specification
+- Create UI and tools to work with this system (linters etc.)
+
 ## Status
 
 Early. I literally just started working on this. Lots of unknown unknowns. Gonna dogfood on my other projects.
